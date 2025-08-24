@@ -9,7 +9,6 @@ const students = [
 ];
 
 function App() {
-  const [count, setCount] = useState(0);
   const [assignments, setAssignments] = useState(Array(5).fill(null));
 
   const availableSeats = assignments
@@ -52,10 +51,13 @@ function App() {
                   </option>
                 ))}
             </select>
-            {studentId === null ? "未分配" : `学生ID ${studentId}`}
+            {studentId === null
+              ? "未分配"
+              : students.find((s) => s.id === studentId)?.name}
           </div>
         ))}
       </div>
+      <button onClick={() => setAssignments(Array(5).fill(null))}>reset</button>
     </>
   );
 }
